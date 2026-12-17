@@ -34,8 +34,8 @@ function Points({ points }: { points: Point[] }) {
   );
 }
 
-/** A numbered chapter: header, a large illustration, then three points. */
-function ChapterSection({ chapter, children }: { chapter: Chapter; children: ReactNode }) {
+/** A numbered chapter: header, a large illustration, then three points, with an optional closing action. */
+function ChapterSection({ chapter, cta, children }: { chapter: Chapter; cta?: ReactNode; children: ReactNode }) {
   return (
     <section id={chapter.id} className="scroll-mt-16 py-20 md:py-28">
       <Container>
@@ -54,6 +54,7 @@ function ChapterSection({ chapter, children }: { chapter: Chapter; children: Rea
             {children}
           </SpotlightPanel>
           <Points points={chapter.points} />
+          {cta && <div className="reveal mt-8 flex justify-start">{cta}</div>}
         </div>
       </Container>
     </section>
@@ -103,7 +104,14 @@ export function GrowWithUs() {
         </Container>
       </nav>
 
-      <ChapterSection chapter={send}>
+      <ChapterSection
+        chapter={send}
+        cta={
+          <Button to="/universities" variant="secondary">
+            Show all universities <Arrow />
+          </Button>
+        }
+      >
         <FileJourney />
       </ChapterSection>
 
