@@ -82,5 +82,13 @@ export const GROW = {
     label: 'Try the demo',
     title: ['See StudyInfo in action.', 'Try the demo.'] as [string, string],
     text: 'Send a file, add a university and follow a lead in a demo agency.',
+    /** Each opens the demo workspace already signed in to that role, no login needed. */
+    roles: [
+      { label: 'Viewer Demo', href: 'https://demo1.studyinfo.app/f47ac10b-58cc-4372-a567-0e02b2c3d479?demo_user_role=viewer&key=9c2d7e31-4f8a-4b7b-9f1c-6d8a2c5e71ab' },
+      { label: 'Customer Demo', href: 'https://demo1.studyinfo.app/f47ac10b-58cc-4372-a567-0e02b2c3d479?demo_user_role=customer&key=9c2d7e31-4f8a-4b7b-9f1c-6d8a2c5e71ab' },
+      { label: 'Owner/Admin Demo', href: 'https://demo1.studyinfo.app/f47ac10b-58cc-4372-a567-0e02b2c3d479?demo_user_role=admin&key=9c2d7e31-4f8a-4b7b-9f1c-6d8a2c5e71ab' },
+    ],
+    /** The agency's own signup link, offered as a copy or an open-in-new-tab action. */
+    signupLink: 'https://signup.studyinfo.app/organization/signup/f1b8d3c7-2a64-4e9f-b5d1-8c73a6ef2490',
   },
 };

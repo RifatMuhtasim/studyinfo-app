@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { FileJourney, LeadLoop, UniversityInflow } from '../components/mock/Grow';
 import { Workspace } from '../components/mock/Workspace';
@@ -8,7 +8,6 @@ import { Icon } from '../components/ui/Icon';
 import { SpotlightPanel } from '../components/ui/Panels';
 import { ProductHero } from '../components/ui/ProductHero';
 import { Label, SectionHeader } from '../components/ui/Section';
-import { CONTACT_PHONE, CONTACT_PHONE_LINK, CONTACT_WHATSAPP } from '../config';
 import { GROW, type Chapter, type Point } from '../content/grow';
 import { contactLink, demoLink } from '../content/site';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -30,6 +29,40 @@ function Points({ points }: { points: Point[] }) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Copy the organization signup link, or open it in a new tab. */
+function SignupLinkButtons({ href }: { href: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(href);
+    } catch {
+      // Clipboard API blocked (e.g. no permission, no secure context): fall back to a hidden textarea.
+      const textarea = document.createElement('textarea');
+      textarea.value = href;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="reveal flex flex-wrap justify-center gap-3">
+      <Button type="button" variant="secondary" onClick={copy}>
+        <Icon name={copied ? 'check' : 'copy'} size={15} /> {copied ? 'Copied!' : 'Copy signup link'}
+      </Button>
+      <Button href={href} external variant="secondary">
+        Open signup link <Arrow />
+      </Button>
     </div>
   );
 }
@@ -176,19 +209,13 @@ export function GrowWithUs() {
           </h2>
           <p className="reveal max-w-md text-[17px] leading-relaxed text-ink-2">{demo.text}</p>
           <div className="reveal flex flex-wrap justify-center gap-3">
-            <Button {...demoLink()}>
-              Try Demo <Arrow />
-            </Button>
-            <Button href={CONTACT_WHATSAPP} external variant="secondary">
-              <Icon name="message" size={15} /> WhatsApp us
-            </Button>
+            {demo.roles.map((r, i) => (
+              <Button key={r.label} href={r.href} external variant={i === 0 ? 'primary' : 'secondary'}>
+                {r.label} <Arrow />
+              </Button>
+            ))}
           </div>
-          <p className="reveal text-[13px] text-ink-3">
-            or call{' '}
-            <a href={CONTACT_PHONE_LINK} className="text-ink-2 transition-colors hover:text-ink">
-              {CONTACT_PHONE}
-            </a>
-          </p>
+          <SignupLinkButtons href={demo.signupLink} />
         </Container>
         <Container className="mt-16 md:mt-20">
           <div className="reveal [mask-image:linear-gradient(to_bottom,black_62%,transparent)]">
